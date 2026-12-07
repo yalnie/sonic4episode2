@@ -43,8 +43,27 @@ Each of the 4 older variants adds a `com.sega.<pkg>.FoxActivity` (the `thd`/`lit
   - Fixed `try/catch/finally` and `throws Throwable` artifacts in `DownloadThread.java`, `DownloadsDB.java`, `DownloaderService.java`, `MogaHack.java`, `Controller.java`, `AudioHelper.java`, `Base64.java`, `Android_PopJam.java`, `Android_MP/Config/Auth/Analytics.java`, `bluetoothservice.java`.
   - Fixed anonymous/lambda `this.f$0` / `static` inner-class method / non-static inner-class instantiation issues in `Android_F2F.java`, `Android_Utils.java`, `FoxActivity_Core.java`, `foxJniLib.java`, `f2fDownloaderActivity.java`, `netlibDownloader.java`, `bluetoothservice.java`, and `DownloadNotification.java` / `F2F_Dialog.java` `R` imports.
 
+## Native Recompilation (`app/src/main/cpp/`, target `libfox_recompiled.so`)
+- `_reference/native-decompiled/arm64-v8a/libfox.so.c` (1,360,827 lines) is the authoritative reference.
+- **Bundled third-party libraries (link/replace instead of decompiling):** OpenSSL (`SSL`/`EVP`/`BN`/`EC`/`ASN`/`BIO`), `libwebsockets`, `tinyxml2`, `zlib`, `rapidjson`, Google Breakpad, `std::*`.
+- **LPK / `data.obb` format (`am_file.cpp`):**
+  - 48-byte header (`"LPK\x00"`), `hash_count` (`int16_t` @ `+6`), `file_count` (`int16_t` @ `+10`), `header_total_size` (`uint32_t` @ `+32`).
+  - If wrapped in a ZIP/APK (`"PK"`), `LpkArchive::open` scans the first 1 MiB in 4096-byte steps for `"LPK\x00\x01"`.
+  - **CRITICAL QUIRK verified on `../data/sonic4episode2/data.obb`:** `LPK_GetFile` and SEGA's LPK packer only uppercase `'b'..'y'` (`98 <= c <= 121`, leaving `'a'` and `'z'` lowercase — e.g. `NNGLES20SHADER/NNBaSE_VS.VSH`). Standard full uppercase fails lookup!
+  - **CRITICAL QUIRK verified on `data.obb`:** `file_count == 1` with `names[0] == ""` and all 2,815 `hash_table_` entries have `(entry & 0x7F) == 0`; exact `hash_table_[lo] == key` matches skip string comparison.
+- **Gradle & local C++ verification:**
+  - `app/build.gradle` gates `externalNativeBuild` behind `-PbuildNative` so prebuilt `jniLibs/*/libfox.so` stays active for normal `gradle assembleDebug` until `fox_recompiled` is feature-complete.
+  - NDK 27 toolchain binaries in `~/.android-sdk/ndk/27.0.12077973` are x86_64, so on ARM64 Termux we compile-check with Termux `clang++`:
+    `clang++ --target=aarch64-linux-android21 --sysroot=$SYSROOT -isystem $SYSROOT/usr/include/c++/v1 -std=c++17 -Wall -Wextra -Wno-unused-parameter -fPIC -Iapp/src/main/cpp/include -c ...`
+- **Implemented C++17 modules:**
+  - `include/fox/types.h`, `am_pad.{h,cpp}`, `am_file.{h,cpp}` (LPK verified on `data.obb`), `am_timer.{h,cpp}`, `am_shader.{h,cpp}`, `gs_main.{h,cpp}`, `f2f_app.h`, `jni/{fox,f2f,gogame}_jni.cpp`.
+- **Java/APK fixes already applied on `main`:**
+  - `androidResources { noCompress 'obb', 'ogg', 'mp4' }`
+  - Removed JADX `while (true)` deadlocks in `foxJniLib.SafeInit` / `SafeExit`
+  - Disabled predictive back (`enableOnBackInvokedCallback="false"`), fixed `Android_IntroVideo` Back (`keyCode == 4`), synchronized in-game Back via `foxJniLib.pendingBackKey`
+  - Fixed JADX fallthrough closing accepted `BluetoothSocket` in `bluetoothservice.AcceptThread.run()`
+
 ## Next Steps
-1. Run `gradle assembleDebug` to verify full APK packaging (DEX, native libs, assets).
-2. Merge `sonic4ep2`, `sonic4ep2lite`, `sonic4ep2thd`, `sonic4ep2litethd` into `productFlavors` if desired.
-3. Decide whether to strip remaining ad/tracking SDKs (`com.sega.f2fextension.ads`, PopJam, Huawei).
-4. Recompile `libfox.so` from `_reference/native-decompiled/*/libfox.so.c` + NDK/CMake.
+1. Reconstruct `am_mem`, `am_thread`/`am_mutex`, `nn_math`, `am_draw` (`fox_FrameRender` / `foxShaderInit`), and `am_sound` (OpenSL ES) in `app/src/main/cpp/`.
+2. Reconstruct `nn*` (models/textures/materials), `Ao*`/`mt*` (task system & action objects), `gs::*`, `dm::*`, `gm::*`, `ss::*`, and clean offline-safe `F2FExtension` / `netlib` bridges.
+3. Merge `sonic4ep2`, `sonic4ep2lite`, `sonic4ep2thd`, `sonic4ep2litethd` into `productFlavors` once base & native work stabilize.
