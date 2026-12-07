@@ -431,74 +431,72 @@ public class bluetoothservice {
                         synchronized (bluetoothservice.this) {
                             int r6 = bluetoothservice.this.mState;
                             try {
-                                if (r6 != 0 && r6 != 6) {
-                                    if (r6 == 2 || r6 == 3) {
-                                        if (DeviceListActivity.deviceListActivity != null) {
-                                            DeviceListActivity.deviceListActivity.setFoxMsg(1);
-                                        }
-                                        bluetoothservice.REMOTE_DEVICENAME = bluetoothSocketAccept.getRemoteDevice().getName();
-                                        bluetoothservice.getInstance().context.runOnUiThread(new Runnable() { // from class: com.mineloader.fox.bluetoothservice.AcceptThread.2
-                                            @Override // java.lang.Runnable
-                                            public void run() {
-                                                Activity activity = bluetoothservice.getInstance().context;
-                                                String string = activity.getResources().getText(R.string.query_connect).toString();
-                                                String string2 = activity.getResources().getText(R.string.buttonyes).toString();
-                                                String string3 = activity.getResources().getText(R.string.buttonno).toString();
-                                                String str = bluetoothservice.REMOTE_DEVICENAME + " " + string;
-                                                AlertDialog.Builder builder = new AlertDialog.Builder(activity);
-                                                builder.setMessage(str).setCancelable(false).setOnKeyListener(new DialogInterface.OnKeyListener() { // from class: com.mineloader.fox.bluetoothservice.AcceptThread.2.3
-                                                    @Override // android.content.DialogInterface.OnKeyListener
-                                                    public boolean onKey(DialogInterface dialogInterface, int r3, KeyEvent keyEvent) {
-                                                        if (keyEvent.getAction() != 1) {
-                                                            return false;
-                                                        }
-                                                        if (r3 == 96 || r3 == 108 || r3 == 66 || r3 == 8) {
-                                                            bluetoothservice.getInstance().AcceptQueryConnect();
-                                                            dialogInterface.cancel();
-                                                            return true;
-                                                        }
-                                                        if (r3 != 97 && r3 != 109 && r3 != 111 && r3 != 9) {
-                                                            return false;
-                                                        }
-                                                        bluetoothservice.getInstance().RejectQueryConnect();
+                                if (r6 == 0 || r6 == 6) {
+                                    bluetoothSocketAccept.close();
+                                } else if (r6 == 2 || r6 == 3) {
+                                    if (DeviceListActivity.deviceListActivity != null) {
+                                        DeviceListActivity.deviceListActivity.setFoxMsg(1);
+                                    }
+                                    bluetoothservice.REMOTE_DEVICENAME = bluetoothSocketAccept.getRemoteDevice().getName();
+                                    bluetoothservice.getInstance().context.runOnUiThread(new Runnable() { // from class: com.mineloader.fox.bluetoothservice.AcceptThread.2
+                                        @Override // java.lang.Runnable
+                                        public void run() {
+                                            Activity activity = bluetoothservice.getInstance().context;
+                                            String string = activity.getResources().getText(R.string.query_connect).toString();
+                                            String string2 = activity.getResources().getText(R.string.buttonyes).toString();
+                                            String string3 = activity.getResources().getText(R.string.buttonno).toString();
+                                            String str = bluetoothservice.REMOTE_DEVICENAME + " " + string;
+                                            AlertDialog.Builder builder = new AlertDialog.Builder(activity);
+                                            builder.setMessage(str).setCancelable(false).setOnKeyListener(new DialogInterface.OnKeyListener() { // from class: com.mineloader.fox.bluetoothservice.AcceptThread.2.3
+                                                @Override // android.content.DialogInterface.OnKeyListener
+                                                public boolean onKey(DialogInterface dialogInterface, int r3, KeyEvent keyEvent) {
+                                                    if (keyEvent.getAction() != 1) {
+                                                        return false;
+                                                    }
+                                                    if (r3 == 96 || r3 == 108 || r3 == 66 || r3 == 8) {
+                                                        bluetoothservice.getInstance().AcceptQueryConnect();
                                                         dialogInterface.cancel();
                                                         return true;
                                                     }
-                                                }).setPositiveButton(string2, new DialogInterface.OnClickListener() { // from class: com.mineloader.fox.bluetoothservice.AcceptThread.2.2
-                                                    @Override // android.content.DialogInterface.OnClickListener
-                                                    public void onClick(DialogInterface dialogInterface, int r2) {
-                                                        bluetoothservice.getInstance().AcceptQueryConnect();
+                                                    if (r3 != 97 && r3 != 109 && r3 != 111 && r3 != 9) {
+                                                        return false;
                                                     }
-                                                }).setNegativeButton(string3, new DialogInterface.OnClickListener() { // from class: com.mineloader.fox.bluetoothservice.AcceptThread.2.1
-                                                    @Override // android.content.DialogInterface.OnClickListener
-                                                    public void onClick(DialogInterface dialogInterface, int r2) {
-                                                        bluetoothservice.getInstance().RejectQueryConnect();
-                                                        dialogInterface.cancel();
-                                                    }
-                                                });
-                                                builder.show();
-                                            }
-                                        });
-                                        bluetoothservice.this.connected(bluetoothSocketAccept, bluetoothSocketAccept.getRemoteDevice());
-                                        z = true;
-                                    } else if (r6 != 4) {
-                                    }
-                                    if (z) {
-                                    }
+                                                    bluetoothservice.getInstance().RejectQueryConnect();
+                                                    dialogInterface.cancel();
+                                                    return true;
+                                                }
+                                            }).setPositiveButton(string2, new DialogInterface.OnClickListener() { // from class: com.mineloader.fox.bluetoothservice.AcceptThread.2.2
+                                                @Override // android.content.DialogInterface.OnClickListener
+                                                public void onClick(DialogInterface dialogInterface, int r2) {
+                                                    bluetoothservice.getInstance().AcceptQueryConnect();
+                                                }
+                                            }).setNegativeButton(string3, new DialogInterface.OnClickListener() { // from class: com.mineloader.fox.bluetoothservice.AcceptThread.2.1
+                                                @Override // android.content.DialogInterface.OnClickListener
+                                                public void onClick(DialogInterface dialogInterface, int r2) {
+                                                    bluetoothservice.getInstance().RejectQueryConnect();
+                                                    dialogInterface.cancel();
+                                                }
+                                            });
+                                            builder.show();
+                                        }
+                                    });
+                                    bluetoothservice.this.connected(bluetoothSocketAccept, bluetoothSocketAccept.getRemoteDevice());
+                                    z = true;
                                 }
-                                bluetoothSocketAccept.close();
                             } catch (IOException e) {
                                 Log.e(bluetoothservice.TAG, "Could not close unwanted socket", e);
                             }
-                            if (z) {
-                            }
                         }
-                        break;
+                        if (z) {
+                            break;
+                        }
+                    } else {
+                        Log.e(bluetoothservice.TAG, "No accept any connect request!");
                     }
-                    Log.e(bluetoothservice.TAG, "No accept any connect request!");
                 } catch (IOException e2) {
                     Log.e(bluetoothservice.TAG, "accept() failed", e2);
                     bluetoothservice.this.setState(5);
+                    break;
                 }
             }
             Log.i(bluetoothservice.TAG, "END mAcceptThread");
