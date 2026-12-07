@@ -1,5 +1,6 @@
 #include "fox/am_file.h"
 #include "fox/am_pad.h"
+#include "fox/am_sound.h"
 #include "fox/gs_main.h"
 #include "fox/types.h"
 
@@ -137,7 +138,7 @@ Java_com_mineloader_fox_foxJniLib_GetTweetClearRings(JNIEnv*, jclass) {
 
 JNIEXPORT void JNICALL
 Java_com_mineloader_fox_foxJniLib_nativePlaySe(JNIEnv* env, jclass, jstring name) {
-    FOX_LOGI("nativePlaySe(%s)", toStdString(env, name).c_str());
+    fox::am::SoundSystem::instance().playSe(toStdString(env, name));
 }
 
 JNIEXPORT void JNICALL

@@ -12,6 +12,9 @@ add_library(fox_recompiled SHARED
     src/am/am_thread.cpp
     src/am/am_timer.cpp
     src/am/am_shader.cpp
+    src/am/am_task.cpp
+    src/am/am_draw.cpp
+    src/am/am_sound.cpp
     src/nn/nn_math.cpp
     src/gs/gs_main.cpp
     src/jni/fox_jni.cpp
@@ -34,6 +37,7 @@ find_library(android-lib android)
 find_library(gles2-lib GLESv2)
 find_library(egl-lib EGL)
 find_library(z-lib z)
+find_library(opensles-lib OpenSLES)
 
 target_link_libraries(fox_recompiled
     ${log-lib}
@@ -41,4 +45,5 @@ target_link_libraries(fox_recompiled
     ${gles2-lib}
     ${egl-lib}
     ${z-lib}
+    ${opensles-lib}
 )
