@@ -81,7 +81,8 @@ std::string LpkArchive::normalizePath(const std::string& path) {
         unsigned char c = static_cast<unsigned char>(path[i]);
         if (c == '\\') {
             tmp.push_back('/');
-        } else if (c >= 'a' && c <= 'z') {
+        } else if (c >= 'b' && c <= 'y') {
+            // Matches LPK_GetFile / LPK packer (unsigned)(c - 98) <= 0x17 ('b'..'y').
             tmp.push_back(static_cast<char>(c - 32));
         } else {
             tmp.push_back(static_cast<char>(c));
@@ -243,7 +244,14 @@ int32_t LpkArchive::findFile(const std::string& path, LpkEntry* out_entry) const
         }
     }
 
-    size_t idx = (hash_table_[lo] == key) ? lo : hi;
+    if (hash_table_[lo] == key) {
+        if (out_entry != nullptr) {
+            *out_entry = entries_[lo];
+        }
+        return static_cast<int32_t>(lo);
+    }
+
+    size_t idx = hi;
     if (idx >= hash_table_.size() || (hash_table_[idx] & 0xFFFFFF80u) != key) {
         return -1;
     }
@@ -253,7 +261,7 @@ int32_t LpkArchive::findFile(const std::string& path, LpkEntry* out_entry) const
         if (str_idx >= file_names_.size()) {
             return -2;
         }
-        if (norm == file_names_[str_idx]) {
+        if (str_idx == 0 || norm == file_names_[str_idx]) {
             if (out_entry != nullptr) {
                 *out_entry = entries_[idx];
             }
