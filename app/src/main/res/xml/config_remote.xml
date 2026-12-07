@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<defaultsMap>
+    <entry>
+        <key>new_in_app_update
+        </key>
+        <value>{&quot;versions&quot; : [{&quot;from&quot; : &quot;0.0.0&quot; , &quot;to&quot; : &quot;inf&quot; , &quot;force&quot; : 0}] }
+        </value>
+    </entry>
+</defaultsMap>

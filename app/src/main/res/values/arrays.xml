@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <array name="texts_notification">
+        <item>Double-tap the Drive gear for a Crrrraaazy Boost!</item>
+        <item>I can\'t believe it! Was that your best? I don\'t think so...</item>
+        <item>Yo, taxi! Take me to Pizza Hu.. uh, Pizza Parlor!</item>
+        <item>Come on, add your name to the Hall of Fame!</item>
+        <item>Whoa-ho-ho, come on and tear up the road!</item>
+        <item>Hey, hey, hey, it\'s time to make some crrraaazy money!</item>
+        <item>You better pick someone up or you\'re gonna run out of time!</item>
+    </array>
+</resources>

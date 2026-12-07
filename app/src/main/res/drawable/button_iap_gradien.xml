@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <bitmap android:src="@drawable/iap_base"/>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:startColor="#8000c8ff"
+                android:endColor="#8000c8ff"
+                android:angle="0"
+                android:centerColor="#4d54c8ff"/>
+        </shape>
+    </item>
+</layer-list>
