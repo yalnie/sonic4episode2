@@ -437,12 +437,9 @@ public class foxJniLib {
         m_GameThread.start();
         foxjnilib.foxact = foxActivity_Core;
         synchronized (foxjnilib) {
-            while (true) {
-                foxJniLib foxjnilib2 = sFoxJniLib;
-                if (!foxjnilib2.m_GameInited) {
-                    if (!foxjnilib2.onSyncWait()) {
-                        Thread.currentThread().interrupt();
-                    }
+            while (!sFoxJniLib.m_GameInited) {
+                if (!sFoxJniLib.onSyncWait()) {
+                    Thread.currentThread().interrupt();
                 }
             }
         }
@@ -518,12 +515,9 @@ public class foxJniLib {
         synchronized (foxjnilib) {
             foxjnilib.mShouldExit = true;
             foxjnilib.onSyncNotifyAll();
-            while (true) {
-                foxJniLib foxjnilib2 = sFoxJniLib;
-                if (!foxjnilib2.mExited) {
-                    if (!foxjnilib2.onSyncWait()) {
-                        Thread.currentThread().interrupt();
-                    }
+            while (!sFoxJniLib.mExited) {
+                if (!sFoxJniLib.onSyncWait()) {
+                    Thread.currentThread().interrupt();
                 }
             }
         }
