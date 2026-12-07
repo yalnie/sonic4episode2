@@ -85,7 +85,7 @@ public class f2fDownloaderActivity extends ComponentActivity implements IDownloa
     private ActivityResultLauncher<String> requestPermissionLauncher = registerForActivityResult(new ActivityResultContracts.RequestPermission(), new ActivityResultCallback() { // from class: com.sega.f2fdownloader.f2fDownloaderActivity$$ExternalSyntheticLambda1
         @Override // androidx.activity.result.ActivityResultCallback
         public final void onActivityResult(Object obj) {
-            this.f$0.m241lambda$new$0$comsegaf2fdownloaderf2fDownloaderActivity((Boolean) obj);
+            f2fDownloaderActivity.this.m241lambda$new$0$comsegaf2fdownloaderf2fDownloaderActivity((Boolean) obj);
         }
     });
     Activity mActivityRef = null;
@@ -173,7 +173,7 @@ public class f2fDownloaderActivity extends ComponentActivity implements IDownloa
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // android.os.AsyncTask
             public void onProgressUpdate(DownloadProgressInfo... downloadProgressInfoArr) {
-                super.onProgressUpdate((Object[]) downloadProgressInfoArr);
+                super.onProgressUpdate(downloadProgressInfoArr);
             }
 
             /* JADX INFO: Access modifiers changed from: protected */

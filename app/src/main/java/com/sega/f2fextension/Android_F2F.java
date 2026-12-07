@@ -113,13 +113,13 @@ public class Android_F2F extends f2fBaseActivity {
     ActivityResultLauncher<String[]> locationPermissionRequest = registerForActivityResult(new ActivityResultContracts.RequestMultiplePermissions(), new ActivityResultCallback() { // from class: com.sega.f2fextension.Android_F2F$$ExternalSyntheticLambda2
         @Override // androidx.activity.result.ActivityResultCallback
         public final void onActivityResult(Object obj) {
-            this.f$0.m244lambda$new$2$comsegaf2fextensionAndroid_F2F((Map) obj);
+            Android_F2F.this.m244lambda$new$2$comsegaf2fextensionAndroid_F2F((Map) obj);
         }
     });
     ActivityResultLauncher<String> singlePermissionRequest = registerForActivityResult(new ActivityResultContracts.RequestPermission(), new ActivityResultCallback() { // from class: com.sega.f2fextension.Android_F2F$$ExternalSyntheticLambda3
         @Override // androidx.activity.result.ActivityResultCallback
         public final void onActivityResult(Object obj) {
-            this.f$0.m245lambda$new$3$comsegaf2fextensionAndroid_F2F((Boolean) obj);
+            Android_F2F.this.m245lambda$new$3$comsegaf2fextensionAndroid_F2F((Boolean) obj);
         }
     });
     ActivityResultLauncher<Intent> activityResultLauncher = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), new ActivityResultCallback<ActivityResult>() { // from class: com.sega.f2fextension.Android_F2F.5
@@ -134,7 +134,7 @@ public class Android_F2F extends f2fBaseActivity {
     ActivityResultLauncher<String> requestPermissionLauncher = registerForActivityResult(new ActivityResultContracts.RequestPermission(), new ActivityResultCallback() { // from class: com.sega.f2fextension.Android_F2F$$ExternalSyntheticLambda4
         @Override // androidx.activity.result.ActivityResultCallback
         public final void onActivityResult(Object obj) {
-            this.f$0.m246lambda$new$4$comsegaf2fextensionAndroid_F2F((Boolean) obj);
+            Android_F2F.this.m246lambda$new$4$comsegaf2fextensionAndroid_F2F((Boolean) obj);
         }
     });
 
@@ -661,13 +661,13 @@ public class Android_F2F extends f2fBaseActivity {
             this.requestPermissionLauncherSuccessCallback = new CallableX() { // from class: com.sega.f2fextension.Android_F2F$$ExternalSyntheticLambda5
                 @Override // com.sega.f2fextension.utils.CallableX
                 public final void call() {
-                    this.f$0.m242x101c18b5();
+                    Android_F2F.this.m242x101c18b5();
                 }
             };
             this.requestPermissionLauncherFailCallback = new CallableX() { // from class: com.sega.f2fextension.Android_F2F$$ExternalSyntheticLambda6
                 @Override // com.sega.f2fextension.utils.CallableX
                 public final void call() {
-                    this.f$0.m243x76f4d876();
+                    Android_F2F.this.m243x76f4d876();
                 }
             };
             this.requestPermissionLauncher.launch("android.permission.POST_NOTIFICATIONS");

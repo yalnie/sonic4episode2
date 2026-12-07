@@ -170,12 +170,12 @@ public final class Controller {
             return;
         }
         try {
+            iControllerService.registerListener2(this.mListenerStub, this.mActivityEvent);
+        } catch (Exception unused2) {
             try {
-                iControllerService.registerListener2(this.mListenerStub, this.mActivityEvent);
+                this.mService.registerListener(this.mListenerStub, this.mActivityEvent);
             } catch (RemoteException unused) {
             }
-        } catch (RemoteException unused2) {
-            this.mService.registerListener(this.mListenerStub, this.mActivityEvent);
         }
     }
 

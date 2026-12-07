@@ -139,15 +139,13 @@ public class Android_MP {
         } catch (IllegalArgumentException e3) {
             Log.e(TAG, "ERROR : IllegalArgumentException:" + e3.getMessage());
         } catch (InstantiationException e4) {
-            e = e4;
-            Log.e(TAG, "ERROR : InvocationTargetException:" + e.getMessage());
+            Log.e(TAG, "ERROR : InvocationTargetException:" + e4.getMessage());
         } catch (NoSuchMethodException e5) {
             Log.e(TAG, "ERROR : NoSuchMethodException:" + e5.getMessage());
         } catch (SecurityException e6) {
             Log.e(TAG, "ERROR : SecurityException:" + e6.getMessage());
         } catch (InvocationTargetException e7) {
-            e = e7;
-            Log.e(TAG, "ERROR : InvocationTargetException:" + e.getMessage());
+            Log.e(TAG, "ERROR : InvocationTargetException:" + e7.getMessage());
         }
         Log.e(TAG, "FAIL can not create instance");
         return null;

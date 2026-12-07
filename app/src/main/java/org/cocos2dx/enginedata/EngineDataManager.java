@@ -1,6 +1,5 @@
 package org.cocos2dx.enginedata;
 
-import com.amazon.a.a.o.b.f;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -35,7 +34,7 @@ public class EngineDataManager implements IEngineDataManager {
         for (int r1 = 0; r1 < this.d.size(); r1++) {
             sb.append(this.d.get(r1).getVendorInfo());
             if (r1 < this.d.size() - 1) {
-                sb.append(f.f110a);
+                sb.append(",");
             }
         }
         return sb.toString();

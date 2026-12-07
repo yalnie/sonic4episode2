@@ -1,7 +1,6 @@
 package com.google.android.vending.licensing.util;
 
 import android.util.Log;
-import com.amazon.a.a.o.b.f;
 import java.io.UnsupportedEncodingException;
 import java.net.URI;
 import java.net.URLDecoder;
@@ -18,7 +17,7 @@ public class URIQueryDecoder {
         scanner.useDelimiter("&");
         while (scanner.hasNext()) {
             try {
-                String[] strArrSplit = scanner.next().split(f.b);
+                String[] strArrSplit = scanner.next().split("=");
                 if (strArrSplit.length == 1) {
                     strDecode = null;
                 } else if (strArrSplit.length == 2) {

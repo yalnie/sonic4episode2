@@ -106,35 +106,18 @@ public class DownloadsDB {
         mDownloadsDB = this;
     }
 
-    protected DownloadInfo getDownloadInfoByFileName(String str) throws Throwable {
-        Throwable th;
-        Cursor cursorQuery;
+    protected DownloadInfo getDownloadInfoByFileName(String str) {
+        Cursor cursorQuery = null;
         try {
             cursorQuery = this.mHelper.getReadableDatabase().query(DownloadColumns.TABLE_NAME, DC_PROJECTION, "FN = ?", new String[]{str}, null, null, null);
-            if (cursorQuery != null) {
-                try {
-                    if (cursorQuery.moveToFirst()) {
-                        DownloadInfo downloadInfoFromCursor = getDownloadInfoFromCursor(cursorQuery);
-                        if (cursorQuery != null) {
-                            cursorQuery.close();
-                        }
-                        return downloadInfoFromCursor;
-                    }
-                } catch (Throwable th2) {
-                    th = th2;
-                    if (cursorQuery != null) {
-                        cursorQuery.close();
-                    }
-                    throw th;
-                }
+            if (cursorQuery != null && cursorQuery.moveToFirst()) {
+                return getDownloadInfoFromCursor(cursorQuery);
             }
+            return null;
+        } finally {
             if (cursorQuery != null) {
                 cursorQuery.close();
             }
-            return null;
-        } catch (Throwable th3) {
-            th = th3;
-            cursorQuery = null;
         }
     }
 
@@ -336,9 +319,11 @@ public class DownloadsDB {
         Cursor cursorQuery = null;
         try {
             cursorQuery = this.mHelper.getReadableDatabase().query(DownloadColumns.TABLE_NAME, DC_PROJECTION, "FN= ?", new String[]{downloadInfo.mFileName}, null, null, null);
-            if (cursorQuery == null || !cursorQuery.moveToFirst()) {
+            if (cursorQuery != null && cursorQuery.moveToFirst()) {
+                setDownloadInfoFromCursor(downloadInfo, cursorQuery);
+                return true;
             }
-            setDownloadInfoFromCursor(downloadInfo, cursorQuery);
+            return false;
         } finally {
             if (cursorQuery != null) {
                 cursorQuery.close();
@@ -365,44 +350,28 @@ public class DownloadsDB {
         return downloadInfo;
     }
 
-    public DownloadInfo[] getDownloads() throws Throwable {
-        Cursor cursorQuery;
-        Throwable th;
+    public DownloadInfo[] getDownloads() {
+        Cursor cursorQuery = null;
         try {
             cursorQuery = this.mHelper.getReadableDatabase().query(DownloadColumns.TABLE_NAME, DC_PROJECTION, null, null, null, null, null);
-            if (cursorQuery != null) {
-                try {
-                    if (cursorQuery.moveToFirst()) {
-                        DownloadInfo[] downloadInfoArr = new DownloadInfo[cursorQuery.getCount()];
-                        int r2 = 0;
-                        while (true) {
-                            int r4 = r2 + 1;
-                            downloadInfoArr[r2] = getDownloadInfoFromCursor(cursorQuery);
-                            if (!cursorQuery.moveToNext()) {
-                                break;
-                            }
-                            r2 = r4;
-                        }
-                        if (cursorQuery != null) {
-                            cursorQuery.close();
-                        }
-                        return downloadInfoArr;
+            if (cursorQuery != null && cursorQuery.moveToFirst()) {
+                DownloadInfo[] downloadInfoArr = new DownloadInfo[cursorQuery.getCount()];
+                int r2 = 0;
+                while (true) {
+                    int r4 = r2 + 1;
+                    downloadInfoArr[r2] = getDownloadInfoFromCursor(cursorQuery);
+                    if (!cursorQuery.moveToNext()) {
+                        break;
                     }
-                } catch (Throwable th2) {
-                    th = th2;
-                    if (cursorQuery != null) {
-                        cursorQuery.close();
-                    }
-                    throw th;
+                    r2 = r4;
                 }
+                return downloadInfoArr;
             }
+            return null;
+        } finally {
             if (cursorQuery != null) {
                 cursorQuery.close();
             }
-            return null;
-        } catch (Throwable th3) {
-            cursorQuery = null;
-            th = th3;
         }
     }
 }

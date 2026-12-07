@@ -204,6 +204,7 @@ public class Android_PopJam {
                     }
                     return null;
                 } catch (NullPointerException unused) {
+                    return null;
                 }
             }
         });

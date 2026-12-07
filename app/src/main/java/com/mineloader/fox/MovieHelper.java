@@ -8,7 +8,6 @@ import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.SurfaceHolder;
 import android.view.SurfaceView;
-import com.amazon.a.a.o.b.f;
 import java.util.Objects;
 import java.io.IOException;
 
@@ -104,7 +103,7 @@ public class MovieHelper {
             this.mErrorListener = new MediaPlayer.OnErrorListener() { // from class: com.mineloader.fox.MovieHelper.myVideoView.4
                 @Override // android.media.MediaPlayer.OnErrorListener
                 public boolean onError(MediaPlayer mediaPlayer, int r4, int r5) {
-                    Log.d(myVideoView.this.TAG, "Error: " + r4 + f.f110a + r5);
+                    Log.d(myVideoView.this.TAG, "Error: " + r4 + "," + r5);
                     myVideoView.this.mCurrentState = -1;
                     myVideoView.this.mTargetState = -1;
                     myVideoView.this.release(true);

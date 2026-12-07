@@ -125,6 +125,7 @@ public class DownloadThread {
             String host = URI.create(str).getHost();
             return host != null && (host.equalsIgnoreCase("localhost") || host.equals("127.0.0.1") || host.equals("[::1]"));
         } catch (IllegalArgumentException unused) {
+            return false;
         }
     }
 
@@ -132,104 +133,49 @@ public class DownloadThread {
     /* JADX WARN: Code duplicated, block: B:47:0x0103  */
     /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Type inference failed for: r3v1, types: [com.google.android.vending.expansion.downloader.impl.AndroidHttpClient] */
-    /* JADX WARN: Type inference failed for: r3v5 */
-    public void run() throws Throwable {
-        PowerManager.WakeLock wakeLockNewWakeLock;
-        int r7;
+    public void run() {
         Process.setThreadPriority(10);
         State state = new State(this.mInfo, this.mService);
-        PowerManager.WakeLock wakeLock = 0;
+        PowerManager.WakeLock wakeLock = null;
         AndroidHttpClient androidHttpClient = null;
+        int finalStatus = 491;
         try {
-            wakeLockNewWakeLock = ((PowerManager) this.mContext.getSystemService("power")).newWakeLock(1, Constants.TAG);
-            try {
-                wakeLockNewWakeLock.acquire();
-                AndroidHttpClient androidHttpClientNewInstance = AndroidHttpClient.newInstance(userAgent(), this.mContext);
-                boolean z = false;
-                while (!z) {
-                    ConnRouteParams.setDefaultProxy(androidHttpClientNewInstance.getParams(), getPreferredHttpHost(this.mContext, state.mRequestUri));
-                    HttpGet httpGet = new HttpGet(state.mRequestUri);
-                    try {
-                        executeDownload(state, androidHttpClientNewInstance, httpGet);
-                        httpGet.abort();
-                        z = true;
-                    } catch (RetryDownload unused) {
-                        httpGet.abort();
-                    } catch (Throwable th) {
-                        httpGet.abort();
-                        throw th;
-                    }
-                }
-                finalizeDestinationFile(state);
-                if (wakeLockNewWakeLock != null) {
-                    wakeLockNewWakeLock.release();
-                }
-                if (androidHttpClientNewInstance != null) {
-                    androidHttpClientNewInstance.close();
-                }
-                r7 = 200;
-            } catch (StopRequest e) {
-                e = e;
+            wakeLock = ((PowerManager) this.mContext.getSystemService("power")).newWakeLock(1, Constants.TAG);
+            wakeLock.acquire();
+            androidHttpClient = AndroidHttpClient.newInstance(userAgent(), this.mContext);
+            boolean z = false;
+            while (!z) {
+                ConnRouteParams.setDefaultProxy(androidHttpClient.getParams(), getPreferredHttpHost(this.mContext, state.mRequestUri));
+                HttpGet httpGet = new HttpGet(state.mRequestUri);
                 try {
-                    Log.w(Constants.TAG, "Aborting request for download " + this.mInfo.mFileName + ": " + e.getMessage());
-                    e.printStackTrace();
-                    r7 = e.mFinalStatus;
-                    if (wakeLockNewWakeLock != null) {
-                        wakeLockNewWakeLock.release();
-                    }
-                    if (0 != 0) {
-                        wakeLock.close();
-                    }
-                } catch (Throwable th2) {
-                    th = th2;
-                    PowerManager.WakeLock wakeLock2 = wakeLockNewWakeLock;
-                    androidHttpClient = null;
-                    wakeLock = wakeLock2;
-                    if (wakeLock != 0) {
-                        wakeLock.release();
-                    }
-                    if (androidHttpClient != null) {
-                        androidHttpClient.close();
-                    }
-                    cleanupDestination(state, 491);
-                    notifyDownloadCompleted(491, state.mCountRetry, state.mRetryAfter, state.mRedirectCount, state.mGotData, state.mFilename);
-                    throw th;
-                }
-            } catch (Throwable th3) {
-                th = th3;
-                wakeLock = wakeLockNewWakeLock;
-                try {
-                    Log.w(Constants.TAG, "Exception for " + this.mInfo.mFileName + ": " + th);
-                    if (wakeLock != 0) {
-                        wakeLock.release();
-                    }
-                    if (wakeLock != 0) {
-                        wakeLock.close();
-                    }
-                    cleanupDestination(state, 491);
-                    notifyDownloadCompleted(491, state.mCountRetry, state.mRetryAfter, state.mRedirectCount, state.mGotData, state.mFilename);
-                    return;
-                } catch (Throwable th4) {
-                    th = th4;
-                    if (wakeLock != 0) {
-                        wakeLock.release();
-                    }
-                    if (androidHttpClient != null) {
-                        androidHttpClient.close();
-                    }
-                    cleanupDestination(state, 491);
-                    notifyDownloadCompleted(491, state.mCountRetry, state.mRetryAfter, state.mRedirectCount, state.mGotData, state.mFilename);
+                    executeDownload(state, androidHttpClient, httpGet);
+                    httpGet.abort();
+                    z = true;
+                } catch (RetryDownload unused) {
+                    httpGet.abort();
+                } catch (Throwable th) {
+                    httpGet.abort();
                     throw th;
                 }
             }
-        } catch (StopRequest e2) {
-            e = e2;
-            wakeLockNewWakeLock = null;
-        } catch (Throwable th5) {
-            th = th5;
+            finalizeDestinationFile(state);
+            finalStatus = 200;
+        } catch (StopRequest e) {
+            Log.w(Constants.TAG, "Aborting request for download " + this.mInfo.mFileName + ": " + e.getMessage());
+            e.printStackTrace();
+            finalStatus = e.mFinalStatus;
+        } catch (Throwable th) {
+            Log.w(Constants.TAG, "Exception for " + this.mInfo.mFileName + ": " + th);
+        } finally {
+            if (wakeLock != null) {
+                wakeLock.release();
+            }
+            if (androidHttpClient != null) {
+                androidHttpClient.close();
+            }
+            cleanupDestination(state, finalStatus);
+            notifyDownloadCompleted(finalStatus, state.mCountRetry, state.mRetryAfter, state.mRedirectCount, state.mGotData, state.mFilename);
         }
-        cleanupDestination(state, r7);
-        notifyDownloadCompleted(r7, state.mCountRetry, state.mRetryAfter, state.mRedirectCount, state.mGotData, state.mFilename);
     }
 
     private void executeDownload(State state, AndroidHttpClient androidHttpClient, HttpGet httpGet) throws StopRequest, RetryDownload {
@@ -306,93 +252,29 @@ public class DownloadThread {
         state.mFilename = null;
     }
 
-    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:25:0x003f -> B:51:0x00a7). Please report as a decompilation issue!!! */
-    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:27:0x0044 -> B:51:0x00a7). Please report as a decompilation issue!!! */
-    private void syncDestination(State state) throws Throwable {
+    private void syncDestination(State state) {
         FileOutputStream fileOutputStream = null;
-        FileOutputStream fileOutputStream2 = null;
-        FileOutputStream fileOutputStream3 = null;
-        FileOutputStream fileOutputStream4 = null;
-        FileOutputStream fileOutputStream5 = null;
-        fileOutputStream = null;
-        fileOutputStream = null;
         try {
-            try {
+            fileOutputStream = new FileOutputStream(state.mFilename, true);
+            fileOutputStream.getFD().sync();
+        } catch (FileNotFoundException e) {
+            Log.w(Constants.TAG, "file " + state.mFilename + " not found: " + e);
+        } catch (SyncFailedException e) {
+            Log.w(Constants.TAG, "file " + state.mFilename + " sync failed: " + e);
+        } catch (IOException e) {
+            Log.w(Constants.TAG, "IOException trying to sync " + state.mFilename + ": " + e);
+        } catch (RuntimeException e) {
+            Log.w(Constants.TAG, "exception while syncing file: ", e);
+        } finally {
+            if (fileOutputStream != null) {
                 try {
-                    FileOutputStream fileOutputStream6 = new FileOutputStream(state.mFilename, true);
-                    try {
-                        FileDescriptor fd = fileOutputStream6.getFD();
-                        fd.sync();
-                        fileOutputStream6.close();
-                        fileOutputStream = fd;
-                    } catch (FileNotFoundException e) {
-                        e = e;
-                        fileOutputStream2 = fileOutputStream6;
-                        Log.w(Constants.TAG, "file " + state.mFilename + " not found: " + e);
-                        fileOutputStream = fileOutputStream2;
-                        if (fileOutputStream2 != null) {
-                            fileOutputStream2.close();
-                            fileOutputStream = fileOutputStream2;
-                        }
-                    } catch (SyncFailedException e2) {
-                        e = e2;
-                        fileOutputStream3 = fileOutputStream6;
-                        Log.w(Constants.TAG, "file " + state.mFilename + " sync failed: " + e);
-                        fileOutputStream = fileOutputStream3;
-                        if (fileOutputStream3 != null) {
-                            fileOutputStream3.close();
-                            fileOutputStream = fileOutputStream3;
-                        }
-                    } catch (IOException e3) {
-                        e = e3;
-                        fileOutputStream4 = fileOutputStream6;
-                        Log.w(Constants.TAG, "IOException trying to sync " + state.mFilename + ": " + e);
-                        fileOutputStream = fileOutputStream4;
-                        if (fileOutputStream4 != null) {
-                            fileOutputStream4.close();
-                            fileOutputStream = fileOutputStream4;
-                        }
-                    } catch (RuntimeException e4) {
-                        e = e4;
-                        fileOutputStream5 = fileOutputStream6;
-                        Log.w(Constants.TAG, "exception while syncing file: ", e);
-                        fileOutputStream = fileOutputStream5;
-                        if (fileOutputStream5 != null) {
-                            fileOutputStream5.close();
-                            fileOutputStream = fileOutputStream5;
-                        }
-                    } catch (Throwable th) {
-                        th = th;
-                        fileOutputStream = fileOutputStream6;
-                        if (fileOutputStream != null) {
-                            try {
-                                fileOutputStream.close();
-                            } catch (IOException e5) {
-                                Log.w(Constants.TAG, "IOException while closing synced file: ", e5);
-                            } catch (RuntimeException e6) {
-                                Log.w(Constants.TAG, "exception while closing file: ", e6);
-                            }
-                        }
-                        throw th;
-                    }
-                } catch (FileNotFoundException e7) {
-                    e = e7;
-                } catch (SyncFailedException e8) {
-                    e = e8;
-                } catch (IOException e9) {
-                    e = e9;
-                } catch (RuntimeException e10) {
-                    e = e10;
+                    fileOutputStream.close();
+                } catch (IOException e) {
+                    Log.w(Constants.TAG, "IOException while closing synced file: ", e);
+                } catch (RuntimeException e) {
+                    Log.w(Constants.TAG, "exception while closing file: ", e);
                 }
-            } catch (Throwable th2) {
-                th = th2;
             }
-        } catch (IOException e11) {
-            Log.w(Constants.TAG, "IOException while closing synced file: ", e11);
-            fileOutputStream = fileOutputStream;
-        } catch (RuntimeException e12) {
-            Log.w(Constants.TAG, "exception while closing file: ", e12);
-            fileOutputStream = fileOutputStream;
         }
     }
 

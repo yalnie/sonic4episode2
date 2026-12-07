@@ -1,7 +1,6 @@
 package com.google.android.vending.licensing;
 
 import android.text.TextUtils;
-import com.amazon.a.a.o.b.f;
 import java.util.regex.Pattern;
 
 /* JADX INFO: loaded from: classes.dex */
@@ -25,7 +24,7 @@ public class ResponseData {
             strSubstring = r1 < str.length() ? str.substring(r1 + 1) : "";
             str = strSubstring2;
         }
-        String[] strArrSplit = TextUtils.split(str, Pattern.quote(f.c));
+        String[] strArrSplit = TextUtils.split(str, Pattern.quote("|"));
         if (strArrSplit.length < 6) {
             throw new IllegalArgumentException("Wrong number of fields.");
         }
@@ -41,6 +40,6 @@ public class ResponseData {
     }
 
     public String toString() {
-        return TextUtils.join(f.c, new Object[]{Integer.valueOf(this.responseCode), Integer.valueOf(this.nonce), this.packageName, this.versionCode, this.userId, Long.valueOf(this.timestamp)});
+        return TextUtils.join("|", new Object[]{Integer.valueOf(this.responseCode), Integer.valueOf(this.nonce), this.packageName, this.versionCode, this.userId, Long.valueOf(this.timestamp)});
     }
 }

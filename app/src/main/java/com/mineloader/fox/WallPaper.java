@@ -25,7 +25,6 @@ import android.widget.ListAdapter;
 import android.widget.ProgressBar;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
-import com.amazon.a.a.o.b.f;
 import cz.msebera.android.httpclient.cookie.ClientCookie;
 import java.io.BufferedInputStream;
 import java.io.DataInputStream;
@@ -475,7 +474,7 @@ public class WallPaper {
         if (str.isEmpty()) {
             return true;
         }
-        String[] strArrSplit = str.split(f.f110a);
+        String[] strArrSplit = str.split(",");
         Date date = new Date();
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy/MM/dd");
         return date.before(simpleDateFormat.parse(strArrSplit[1])) && date.after(simpleDateFormat.parse(strArrSplit[0]));

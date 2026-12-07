@@ -2,7 +2,6 @@ package com.greenthrottle.gcs.api;
 
 import android.os.Parcel;
 import android.os.Parcelable;
-import com.amazon.a.a.o.b.f;
 
 /* JADX INFO: loaded from: classes.dex */
 public class ServiceStatusEvent implements Parcelable {
@@ -114,7 +113,7 @@ public class ServiceStatusEvent implements Parcelable {
     }
 
     public static ServiceStatusEvent make_controller_discovered(String str, String str2) {
-        return new ServiceStatusEvent().setCode(StatusCode.NEW_CONTROLLER_FOUND).setEncodedData(String.valueOf(str) + f.b + str2);
+        return new ServiceStatusEvent().setCode(StatusCode.NEW_CONTROLLER_FOUND).setEncodedData(String.valueOf(str) + "=" + str2);
     }
 
     public static ServiceStatusEvent make_controller_connected(String str) {
@@ -122,7 +121,7 @@ public class ServiceStatusEvent implements Parcelable {
     }
 
     public static ServiceStatusEvent make_controller_version(String str, String str2) {
-        return new ServiceStatusEvent().setCode(StatusCode.CONTROLLER_VERSION).setEncodedData(String.valueOf(str) + f.b + str2);
+        return new ServiceStatusEvent().setCode(StatusCode.CONTROLLER_VERSION).setEncodedData(String.valueOf(str) + "=" + str2);
     }
 
     public static ServiceStatusEvent make_controller_connect_attempt(String str) {
@@ -153,7 +152,7 @@ public class ServiceStatusEvent implements Parcelable {
     }
 
     public static ServiceStatusEvent make_query_result_binding_pair(String str, String str2) {
-        return new ServiceStatusEvent().setCode(StatusCode.QUERY_BOUND_CONTROLLERS_VALUE).setEncodedData(String.valueOf(str) + f.b + str2);
+        return new ServiceStatusEvent().setCode(StatusCode.QUERY_BOUND_CONTROLLERS_VALUE).setEncodedData(String.valueOf(str) + "=" + str2);
     }
 
     public static ServiceStatusEvent make_query_result_broken_binding_pair(String str, String str2) {

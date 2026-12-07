@@ -48,16 +48,16 @@ public class F2F_Dialog {
         Android_Utils.getActivity().runOnUiThread(new Runnable() { // from class: com.sega.f2fextension.ui.F2F_Dialog.1
             @Override // java.lang.Runnable
             public void run() {
-                F2F_Dialog.this.m_layout_view = (ViewGroup) Android_Utils.getActivity().getLayoutInflater().inflate(com.sega.f2fextension.R.layout.layout_custom_dialog, F2F_Dialog.this.m_main_layout, false);
-                TextView textView = (TextView) F2F_Dialog.this.m_layout_view.findViewById(com.sega.f2fextension.R.id.dialog_title);
+                F2F_Dialog.this.m_layout_view = (ViewGroup) Android_Utils.getActivity().getLayoutInflater().inflate(com.sega.sonic4episode2.R.layout.layout_custom_dialog, F2F_Dialog.this.m_main_layout, false);
+                TextView textView = (TextView) F2F_Dialog.this.m_layout_view.findViewById(com.sega.sonic4episode2.R.id.dialog_title);
                 if (textView != null) {
                     textView.setText(F2F_Dialog.this.m_title);
                 }
-                TextView textView2 = (TextView) F2F_Dialog.this.m_layout_view.findViewById(com.sega.f2fextension.R.id.dialog_msg);
+                TextView textView2 = (TextView) F2F_Dialog.this.m_layout_view.findViewById(com.sega.sonic4episode2.R.id.dialog_msg);
                 if (textView2 != null) {
                     textView2.setText(F2F_Dialog.this.m_msg);
                 }
-                Button button = (Button) F2F_Dialog.this.m_layout_view.findViewById(com.sega.f2fextension.R.id.dialog_btn_ok);
+                Button button = (Button) F2F_Dialog.this.m_layout_view.findViewById(com.sega.sonic4episode2.R.id.dialog_btn_ok);
                 if (button != null) {
                     if (!F2F_Dialog.this.m_btn_ok.isEmpty()) {
                         button.setVisibility(0);
@@ -73,7 +73,7 @@ public class F2F_Dialog {
                         button.setVisibility(8);
                     }
                 }
-                Button button2 = (Button) F2F_Dialog.this.m_layout_view.findViewById(com.sega.f2fextension.R.id.dialog_btn_cancel);
+                Button button2 = (Button) F2F_Dialog.this.m_layout_view.findViewById(com.sega.sonic4episode2.R.id.dialog_btn_cancel);
                 if (button2 != null) {
                     if (!F2F_Dialog.this.m_btn_cancel.isEmpty()) {
                         button2.setVisibility(0);

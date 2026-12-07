@@ -92,7 +92,7 @@ public class DownloadNotification implements IDownloaderClient {
             }
             int r3 = R.drawable.stat_sys_warning;
             if (r7 == 0) {
-                downloaderStringResourceIDFromState = com.google.android.vending.expansion.downloader.R.string.state_unknown;
+                downloaderStringResourceIDFromState = com.sega.sonic4episode2.R.string.state_unknown;
             } else {
                 if (r7 == 7) {
                     downloaderStringResourceIDFromState = Helpers.getDownloaderStringResourceIDFromState(r7);

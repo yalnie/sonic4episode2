@@ -361,7 +361,7 @@ public final class AudioHelper {
                 /* JADX WARN: Multi-variable type inference failed */
                 @Override // java.lang.Runnable
                 public void run() {
-                    AssetFileDescriptor assetFileDescriptorOpenFd;
+                    AssetFileDescriptor assetFileDescriptorOpenFd = null;
                     RandomAccessFile randomAccessFile = null;
                     try {
                         if (foxJniLib.RootFName.charAt(0) != '/') {
@@ -378,11 +378,10 @@ public final class AudioHelper {
                                 randomAccessFile2.getFD();
                             } catch (Exception unused3) {
                             }
-                            assetFileDescriptorOpenFd = 0;
+                            assetFileDescriptorOpenFd = null;
                             randomAccessFile = randomAccessFile2;
                         }
                     } catch (Exception unused4) {
-                        assetFileDescriptorOpenFd = randomAccessFile;
                     }
                     Iterator it = AudioHelper.this.g_sfxFile_SndIdList.entrySet().iterator();
                     while (it.hasNext()) {
@@ -408,8 +407,11 @@ public final class AudioHelper {
                             return;
                         }
                     }
-                    if (assetFileDescriptorOpenFd != 0) {
-                        assetFileDescriptorOpenFd.close();
+                    if (assetFileDescriptorOpenFd != null) {
+                        try {
+                            assetFileDescriptorOpenFd.close();
+                        } catch (Exception unused6) {
+                        }
                     }
                 }
             }, "buildSpThread");

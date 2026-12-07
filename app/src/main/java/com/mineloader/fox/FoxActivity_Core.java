@@ -707,14 +707,14 @@ public class FoxActivity_Core extends Android_F2F implements SensorEventListener
                 alertDialogCreate.getOnBackInvokedDispatcher().registerOnBackInvokedCallback(1000000, new OnBackInvokedCallback() { // from class: com.mineloader.fox.FoxActivity_Core$1$$ExternalSyntheticLambda2
                     @Override // android.window.OnBackInvokedCallback
                     public final void onBackInvoked() {
-                        FoxActivity_Core.AnonymousClass1.lambda$run$0(alertDialogCreate);
+                        FoxActivity_Core.AnonymousClass1.this.lambda$run$0(alertDialogCreate);
                     }
                 });
             }
             alertDialogCreate.show();
         }
 
-        static /* synthetic */ void lambda$run$0(Dialog dialog) {
+        /* synthetic */ void lambda$run$0(Dialog dialog) {
             Log.d("SSEGA", "AlerDialog Android T OnBackInvoke");
             dialog.cancel();
         }
@@ -1042,14 +1042,14 @@ public class FoxActivity_Core extends Android_F2F implements SensorEventListener
                 alertDialogCreate.getOnBackInvokedDispatcher().registerOnBackInvokedCallback(1000000, new OnBackInvokedCallback() { // from class: com.mineloader.fox.FoxActivity_Core$3$$ExternalSyntheticLambda0
                     @Override // android.window.OnBackInvokedCallback
                     public final void onBackInvoked() {
-                        FoxActivity_Core.AnonymousClass3.lambda$run$0(alertDialogCreate);
+                        FoxActivity_Core.AnonymousClass3.this.lambda$run$0(alertDialogCreate);
                     }
                 });
             }
             alertDialogCreate.show();
         }
 
-        static /* synthetic */ void lambda$run$0(Dialog dialog) {
+        /* synthetic */ void lambda$run$0(Dialog dialog) {
             Log.d("SSEGA", "AlerDialog Android T OnBackInvoke");
             synchronized (foxJniLib.sFoxJniLib) {
                 foxJniLib.continueFlag = 1;
@@ -1637,10 +1637,10 @@ public class FoxActivity_Core extends Android_F2F implements SensorEventListener
             case 27:
                 return "1800306";
             case 28:
-            case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_HORIZONTAL_BIAS /* 29 */:
+            case 29:
                 return "1802349";
             case 30:
-            case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_WIDTH_DEFAULT /* 31 */:
+            case 31:
             case 32:
             case 33:
             case 34:
@@ -1658,11 +1658,11 @@ public class FoxActivity_Core extends Android_F2F implements SensorEventListener
             case 45:
             case 46:
             case 47:
-            case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_VERTICAL_CHAINSTYLE /* 48 */:
-            case ConstraintLayout.LayoutParams.Table.LAYOUT_EDITOR_ABSOLUTEX /* 49 */:
+            case 48:
+            case 49:
                 return "video";
             case 50:
-            case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_TAG /* 51 */:
+            case 51:
             case 52:
             case 53:
                 return "rewardedVideo";
@@ -1694,7 +1694,7 @@ public class FoxActivity_Core extends Android_F2F implements SensorEventListener
                 return getResources().getString(com.sega.sonic4episode2.R.string.IS_BANNER_COPPA);
             case 74:
             case 75:
-            case Base64.mimeLineLength /* 76 */:
+            case 76:
             case 77:
             case 78:
             case 79:

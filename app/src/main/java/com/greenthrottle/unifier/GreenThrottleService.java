@@ -7,7 +7,6 @@ import android.content.ServiceConnection;
 import android.os.IBinder;
 import android.os.RemoteException;
 import android.util.Log;
-import com.amazon.a.a.o.b.f;
 import com.greenthrottle.gcs.api.ControllerEvent;
 import com.greenthrottle.gcs.api.ControllerInfo;
 import com.greenthrottle.gcs.api.IGTController;
@@ -476,8 +475,8 @@ public abstract class GreenThrottleService {
     }
 
     private void controllerConnected(String str) {
-        if (str.contains(f.b)) {
-            String[] strArrSplit = str.split(f.b);
+        if (str.contains("=")) {
+            String[] strArrSplit = str.split("=");
             String str2 = strArrSplit[0];
             ControllerPlayer controllerPlayer = new ControllerPlayer(Integer.parseInt(strArrSplit[1].split("_")[1]));
             this.m_boundPlayerControllers.put(str2, controllerPlayer.bindControllerToMe(str2));

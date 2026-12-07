@@ -1,7 +1,6 @@
 package com.sega.f2fextension;
 
 import android.util.Log;
-import com.amazon.a.a.o.b.f;
 import com.loopj.android.http.AsyncHttpClient;
 import cz.msebera.android.httpclient.cookie.ClientCookie;
 import cz.msebera.android.httpclient.protocol.HTTP;
@@ -132,7 +131,7 @@ public class netlibHttpURLConnection {
         String str = "";
         for (Map.Entry<String, List<String>> entry : headerFields.entrySet()) {
             String key = entry.getKey();
-            str = key == null ? str + listToString(entry.getValue(), f.f110a) + IOUtils.LINE_SEPARATOR_UNIX : str + key + ":" + listToString(entry.getValue(), f.f110a) + IOUtils.LINE_SEPARATOR_UNIX;
+            str = key == null ? str + listToString(entry.getValue(), ",") + IOUtils.LINE_SEPARATOR_UNIX : str + key + ":" + listToString(entry.getValue(), ",") + IOUtils.LINE_SEPARATOR_UNIX;
         }
         return str;
     }
@@ -147,9 +146,9 @@ public class netlibHttpURLConnection {
             if (r1 == r4) {
                 String key = entry.getKey();
                 if (key == null) {
-                    return listToString(entry.getValue(), f.f110a) + IOUtils.LINE_SEPARATOR_UNIX;
+                    return listToString(entry.getValue(), ",") + IOUtils.LINE_SEPARATOR_UNIX;
                 }
-                return key + ":" + listToString(entry.getValue(), f.f110a) + IOUtils.LINE_SEPARATOR_UNIX;
+                return key + ":" + listToString(entry.getValue(), ",") + IOUtils.LINE_SEPARATOR_UNIX;
             }
             r1++;
         }
@@ -166,7 +165,7 @@ public class netlibHttpURLConnection {
                 if ("set-cookie".equalsIgnoreCase(str)) {
                     return combinCookies(entry.getValue(), httpURLConnection.getURL().getHost());
                 }
-                return listToString(entry.getValue(), f.f110a);
+                return listToString(entry.getValue(), ",");
             }
         }
         return null;
@@ -265,7 +264,7 @@ public class netlibHttpURLConnection {
         String strStr2Seconds = null;
         while (it.hasNext()) {
             for (String str6 : it.next().split(";")) {
-                int r11 = str6.indexOf(f.b);
+                int r11 = str6.indexOf("=");
                 if (-1 != r11) {
                     String[] strArr = {str6.substring(0, r11), str6.substring(r11 + 1)};
                     if (ClientCookie.EXPIRES_ATTR.equalsIgnoreCase(strArr[0].trim())) {

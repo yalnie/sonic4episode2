@@ -273,21 +273,21 @@ public abstract class DownloaderService extends CustomIntentService implements I
     /* JADX WARN: Type inference failed for: r0v2, types: [boolean] */
     /* JADX WARN: Type inference failed for: r0v3 */
     /* JADX WARN: Type inference failed for: r0v4, types: [int] */
-    public static int startDownloadServiceIfRequired(Context context, PendingIntent pendingIntent, String str, String str2) throws Throwable {
+    public static int startDownloadServiceIfRequired(Context context, PendingIntent pendingIntent, String str, String str2) throws PackageManager.NameNotFoundException {
         PackageInfo packageInfo = context.getPackageManager().getPackageInfo(context.getPackageName(), 0);
         DownloadsDB db = DownloadsDB.getDB(context);
-        ?? IsLVLCheckRequired = isLVLCheckRequired(db, packageInfo);
+        int IsLVLCheckRequired = isLVLCheckRequired(db, packageInfo) ? 1 : 0;
         if (db.mStatus != 0) {
             IsLVLCheckRequired = 2;
-            break;
-        }
-        DownloadInfo[] downloads = db.getDownloads();
-        if (downloads != null) {
-            for (DownloadInfo downloadInfo : downloads) {
-                if (!Helpers.doesFileExist(context, downloadInfo.mFileName, downloadInfo.mTotalBytes, true)) {
-                    db.updateStatus(-1);
-                    IsLVLCheckRequired = 2;
-                    break;
+        } else {
+            DownloadInfo[] downloads = db.getDownloads();
+            if (downloads != null) {
+                for (DownloadInfo downloadInfo : downloads) {
+                    if (!Helpers.doesFileExist(context, downloadInfo.mFileName, downloadInfo.mTotalBytes, true)) {
+                        db.updateStatus(-1);
+                        IsLVLCheckRequired = 2;
+                        break;
+                    }
                 }
             }
         }
@@ -396,9 +396,8 @@ public abstract class DownloaderService extends CustomIntentService implements I
                             e.printStackTrace();
                             throw new RuntimeException("Error with getting information from package name");
                         }
-                    } catch (Throwable th) {
+                    } finally {
                         DownloaderService.setServiceRunning(false);
-                        throw th;
                     }
                 }
 
@@ -436,7 +435,7 @@ public abstract class DownloaderService extends CustomIntentService implements I
         new Handler(applicationContext.getMainLooper()).post(new LVLRunnable(applicationContext, this.mPendingIntent));
     }
 
-    public boolean handleFileUpdated(DownloadsDB downloadsDB, int r2, String str, long j) throws Throwable {
+    public boolean handleFileUpdated(DownloadsDB downloadsDB, int r2, String str, long j) {
         String str2;
         DownloadInfo downloadInfoByFileName = downloadsDB.getDownloadInfoByFileName(str);
         if (downloadInfoByFileName != null && (str2 = downloadInfoByFileName.mFileName) != null) {

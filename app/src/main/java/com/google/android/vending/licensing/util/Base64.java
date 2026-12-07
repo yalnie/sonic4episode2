@@ -165,7 +165,6 @@ public class Base64 {
                         throw new Base64DecoderException("encoded value has invalid trailing byte");
                     }
                     break;
-                    break;
                 }
                 int r10 = r8 + 1;
                 bArr4[r8] = b;

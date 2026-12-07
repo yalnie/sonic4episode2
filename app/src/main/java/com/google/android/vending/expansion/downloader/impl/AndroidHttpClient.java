@@ -5,7 +5,6 @@ import android.content.Context;
 import android.net.SSLCertificateSocketFactory;
 import android.os.Looper;
 import android.util.Log;
-import com.amazon.a.a.h.a;
 import com.loopj.android.http.AsyncHttpClient;
 import cz.msebera.android.httpclient.HttpHost;
 import cz.msebera.android.httpclient.cookie.SM;
@@ -275,7 +274,7 @@ public final class AndroidHttpClient implements HttpClient {
 
     public void enableCurlLogging(String str, int r4) {
         if (str == null) {
-            throw new NullPointerException(a.f32a);
+            throw new NullPointerException("name");
         }
         if (r4 < 2 || r4 > 7) {
             throw new IllegalArgumentException("Level is out of range [2..7]");

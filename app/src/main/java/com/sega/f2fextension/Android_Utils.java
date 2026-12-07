@@ -33,7 +33,6 @@ import android.widget.Toast;
 import android.window.OnBackInvokedCallback;
 import androidx.core.net.MailTo;
 import androidx.core.view.InputDeviceCompat;
-import com.amazon.a.a.o.b;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.sega.RESULT;
 import com.sega.f2fextension.ads.Android_PopJam;
@@ -345,7 +344,7 @@ public class Android_Utils {
     }
 
     /* JADX INFO: renamed from: com.sega.f2fextension.Android_Utils$1, reason: invalid class name */
-    class AnonymousClass1 implements Runnable {
+    static class AnonymousClass1 implements Runnable {
         final /* synthetic */ String val$btnCancel;
         final /* synthetic */ String val$btnOk;
         final /* synthetic */ int val$flag;
@@ -612,12 +611,12 @@ public class Android_Utils {
             return;
         }
         HashMap map = new HashMap();
-        map.put(b.J, str);
+        map.put("title", str);
         runOnUiThread(map, new F2F_Func<Map<String, Object>, Void>() { // from class: com.sega.f2fextension.Android_Utils.2
             @Override // com.sega.f2fextension.utils.F2F_Func
             public Void call(Map<String, Object> map2) {
                 try {
-                    Toast.makeText(Android_Utils.activityRef, (String) map2.get(b.J), 0).show();
+                    Toast.makeText(Android_Utils.activityRef, (String) map2.get("title"), 0).show();
                 } catch (NullPointerException unused) {
                 }
                 return null;

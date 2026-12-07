@@ -164,7 +164,7 @@ public class netlibDownloader {
         Android_Utils.getActivity().runOnUiThread(new Runnable() { // from class: com.sega.f2fextension.netlibDownloader.4
             @Override // java.lang.Runnable
             public void run() {
-                Iterator it = netlibDownloader.this._taskMap.entrySet().iterator();
+                Iterator it = netlibdownloader._taskMap.entrySet().iterator();
                 while (it.hasNext()) {
                     DownloadTask downloadTask = (DownloadTask) ((Map.Entry) it.next()).getValue();
                     if (downloadTask.handle != null) {

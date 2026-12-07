@@ -5,7 +5,6 @@ import android.app.Application;
 import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.util.Log;
-import com.amazon.a.a.o.b;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 import com.sega.f2fextension.tracking.Android_Tracking_Interface;
@@ -349,7 +348,7 @@ public class Android_Tracking {
         if (str.equals(session_length)) {
             map.put(Android_Utils.TimerName.SESSION_LENGTH.toString(), Long.valueOf(Android_Utils.stopTimer(Android_Utils.TimerName.SESSION_LENGTH)));
         } else if (str.equals(IAP_purchase)) {
-            map.put(getTrackingImp(r2).getStringTrack(Android_Tracking_Interface.REVENUE), Android_IAB.getNumberIAP((String) map.get(b.B)));
+            map.put(getTrackingImp(r2).getStringTrack(Android_Tracking_Interface.REVENUE), Android_IAB.getNumberIAP((String) map.get("sku")));
             map.put(getTrackingImp(r2).getStringTrack(Android_Tracking_Interface.CURRENCY), Android_IAB.getCurrencyIAP());
         }
     }

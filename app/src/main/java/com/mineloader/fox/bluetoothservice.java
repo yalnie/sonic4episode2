@@ -169,7 +169,7 @@ public class bluetoothservice {
             CallableX callableX = new CallableX() { // from class: com.mineloader.fox.bluetoothservice$$ExternalSyntheticLambda0
                 @Override // com.sega.f2fextension.utils.CallableX
                 public final void call() {
-                    this.f$0.m235lambda$startlisten$0$commineloaderfoxbluetoothservice();
+                    bluetoothservice.this.m235lambda$startlisten$0$commineloaderfoxbluetoothservice();
                 }
             };
             if (!Android_Utils.getActivity().checkBluetoothConnectPermission()) {
@@ -177,7 +177,7 @@ public class bluetoothservice {
                 Android_Utils.getActivity().requestBluetoohConnectPermission(callableX, new CallableX() { // from class: com.mineloader.fox.bluetoothservice$$ExternalSyntheticLambda1
                     @Override // com.sega.f2fextension.utils.CallableX
                     public final void call() {
-                        this.f$0.m236lambda$startlisten$1$commineloaderfoxbluetoothservice();
+                        bluetoothservice.this.m236lambda$startlisten$1$commineloaderfoxbluetoothservice();
                     }
                 });
             } else {
@@ -191,12 +191,12 @@ public class bluetoothservice {
             Android_Utils.getActivity().requestBluetoohConnectPermission(new CallableX() { // from class: com.mineloader.fox.bluetoothservice$$ExternalSyntheticLambda2
                 @Override // com.sega.f2fextension.utils.CallableX
                 public final void call() {
-                    this.f$0.m237lambda$startlisten$2$commineloaderfoxbluetoothservice();
+                    bluetoothservice.this.m237lambda$startlisten$2$commineloaderfoxbluetoothservice();
                 }
             }, new CallableX() { // from class: com.mineloader.fox.bluetoothservice$$ExternalSyntheticLambda3
                 @Override // com.sega.f2fextension.utils.CallableX
                 public final void call() {
-                    this.f$0.m238lambda$startlisten$3$commineloaderfoxbluetoothservice();
+                    bluetoothservice.this.m238lambda$startlisten$3$commineloaderfoxbluetoothservice();
                 }
             });
         } else if (!Android_Utils.getActivity().checkBluetoothScanPermission()) {
@@ -204,12 +204,12 @@ public class bluetoothservice {
             Android_Utils.getActivity().requestBluethoothScanPermission(new CallableX() { // from class: com.mineloader.fox.bluetoothservice$$ExternalSyntheticLambda4
                 @Override // com.sega.f2fextension.utils.CallableX
                 public final void call() {
-                    this.f$0.m239lambda$startlisten$4$commineloaderfoxbluetoothservice();
+                    bluetoothservice.this.m239lambda$startlisten$4$commineloaderfoxbluetoothservice();
                 }
             }, new CallableX() { // from class: com.mineloader.fox.bluetoothservice$$ExternalSyntheticLambda5
                 @Override // com.sega.f2fextension.utils.CallableX
                 public final void call() {
-                    this.f$0.m240lambda$startlisten$5$commineloaderfoxbluetoothservice();
+                    bluetoothservice.this.m240lambda$startlisten$5$commineloaderfoxbluetoothservice();
                 }
             });
         } else {
@@ -284,12 +284,12 @@ public class bluetoothservice {
             Android_Utils.getActivity().requestBluetoothAdvertisePermission(new CallableX() { // from class: com.mineloader.fox.bluetoothservice$$ExternalSyntheticLambda6
                 @Override // com.sega.f2fextension.utils.CallableX
                 public final void call() {
-                    this.f$0.m233lambda$onBluetoothEnable$6$commineloaderfoxbluetoothservice();
+                    bluetoothservice.this.m233lambda$onBluetoothEnable$6$commineloaderfoxbluetoothservice();
                 }
             }, new CallableX() { // from class: com.mineloader.fox.bluetoothservice$$ExternalSyntheticLambda7
                 @Override // com.sega.f2fextension.utils.CallableX
                 public final void call() {
-                    this.f$0.m234lambda$onBluetoothEnable$7$commineloaderfoxbluetoothservice();
+                    bluetoothservice.this.m234lambda$onBluetoothEnable$7$commineloaderfoxbluetoothservice();
                 }
             });
         } else {
@@ -582,11 +582,10 @@ public class bluetoothservice {
                 try {
                     outputStream = bluetoothSocket.getOutputStream();
                 } catch (IOException e) {
-                    e = e;
                     Log.e(bluetoothservice.TAG, "temp sockets not created", e);
                 }
             } catch (IOException e2) {
-                e = e2;
+                Log.e(bluetoothservice.TAG, "temp sockets not created", e2);
                 inputStream = null;
             }
             this.mmInStream = inputStream;
