@@ -585,7 +585,10 @@ public class FoxActivity_Core extends Android_F2F implements SensorEventListener
         if (this.m_mgView != null) {
             return foxJniLib.isPadCancelButton(r6) || foxJniLib.isPadConfirmButton(r6);
         }
-        boolean zOnKeyEvnet = (m_foxState == 2 && r6 == 4) ? true : foxJniLib.onKeyEvnet(r6, keyEvent.getAction());
+        boolean zOnKeyEvnet = foxJniLib.onKeyEvnet(r6, keyEvent.getAction());
+        if (m_foxState == 2 && r6 == 4) {
+            zOnKeyEvnet = true;
+        }
         return !zOnKeyEvnet ? super.onKeyDown(r6, keyEvent) : zOnKeyEvnet;
     }
 

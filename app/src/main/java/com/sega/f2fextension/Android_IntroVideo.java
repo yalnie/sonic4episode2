@@ -83,7 +83,6 @@ public class Android_IntroVideo extends Activity {
             return false;
         }
         if (r3 == 4) {
-            startActivity(new Intent("android.intent.action.MAIN").addCategory("android.intent.category.HOME"));
             return true;
         }
         return super.onKeyDown(r3, keyEvent);
