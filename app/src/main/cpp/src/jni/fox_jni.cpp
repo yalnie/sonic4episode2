@@ -2,6 +2,7 @@
 #include "fox/am_pad.h"
 #include "fox/am_sound.h"
 #include "fox/gs_main.h"
+#include "fox/net_bt.h"
 #include "fox/types.h"
 
 #include <jni.h>
@@ -143,10 +144,14 @@ Java_com_mineloader_fox_foxJniLib_nativePlaySe(JNIEnv* env, jclass, jstring name
 
 JNIEXPORT void JNICALL
 Java_com_mineloader_fox_bluetoothservice_RecvData(JNIEnv* env, jclass, jint length, jbyteArray data) {
-    // TODO: Forward received Bluetooth multiplayer packet to NeQ2 / CNet buffer.
-    (void)env;
-    (void)length;
-    (void)data;
+    if (data == nullptr || length <= 0) {
+        return;
+    }
+    jbyte* bytes = env->GetByteArrayElements(data, nullptr);
+    if (bytes != nullptr) {
+        fox::ne::Connect::instance().recvData(reinterpret_cast<const uint8_t*>(bytes), length);
+        env->ReleaseByteArrayElements(data, bytes, JNI_ABORT);
+    }
 }
 
 } // extern "C"

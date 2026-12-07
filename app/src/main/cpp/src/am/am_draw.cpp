@@ -3,6 +3,7 @@
 #include "fox/am_pad.h"
 #include "fox/am_shader.h"
 #include "fox/am_task.h"
+#include "fox/sy_evt.h"
 #include "fox/types.h"
 
 namespace fox::am {
@@ -58,6 +59,7 @@ void RenderSystem::frameUpdate() {
     if (alarm_initialized_) {
         alarmWaitTimer(&frame_alarm_);
     }
+    sy::EventSystem::instance().update();
     TaskScheduler::instance().execute();
 }
 

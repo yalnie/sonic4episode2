@@ -16,6 +16,8 @@ add_library(fox_recompiled SHARED
     src/am/am_draw.cpp
     src/am/am_sound.cpp
     src/nn/nn_math.cpp
+    src/sy/sy_evt.cpp
+    src/net/net_bt.cpp
     src/gs/gs_main.cpp
     src/jni/fox_jni.cpp
     src/jni/f2f_jni.cpp
