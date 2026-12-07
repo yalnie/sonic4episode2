@@ -8,6 +8,8 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 add_library(fox_recompiled SHARED
     src/am/am_pad.cpp
     src/am/am_file.cpp
+    src/am/am_timer.cpp
+    src/am/am_shader.cpp
     src/gs/gs_main.cpp
     src/jni/fox_jni.cpp
     src/jni/f2f_jni.cpp
