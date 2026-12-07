@@ -46,7 +46,7 @@ public class foxJniLib {
     public static int continueFlag;
     private static int gmPadValue;
     private static int has_controller;
-    static boolean isProcessingBackKey;
+    static volatile boolean pendingBackKey = false;
     private static boolean is_game_running;
     private static Thread m_GameThread;
     public static boolean m_isPadMode;
@@ -190,22 +190,23 @@ public class foxJniLib {
                         }
                         if (!foxJniLib.sFoxJniLib.mPaused || !foxJniLib.sFoxJniLib.onSyncWait()) {
                             boolean unused3 = foxJniLib.is_game_running = true;
-                            if (foxJniLib.sFoxJniLib.foxact.isBackGesture) {
-                                foxJniLib.sFoxJniLib.foxact.onKeyDown(4, new KeyEvent(0, 4));
-                                foxJniLib.isProcessingBackKey = true;
+                            boolean didBackKey = foxJniLib.pendingBackKey;
+                            if (didBackKey) {
+                                foxJniLib.pendingBackKey = false;
+                                foxJniLib.onKeyEvnet(4, 0);
                             }
                             foxJniLib.gameProcess();
-                            if (foxJniLib.isProcessingBackKey) {
-                                foxJniLib.sFoxJniLib.foxact.onKeyUp(4, new KeyEvent(1, 4));
-                                foxJniLib.sFoxJniLib.foxact.isBackGesture = false;
-                                foxJniLib.isProcessingBackKey = false;
+                            if (didBackKey) {
+                                foxJniLib.onKeyEvnet(4, 1);
+                                if (foxJniLib.sFoxJniLib.foxact != null && foxJniLib.IsExitBlock() == 0) {
+                                    foxJniLib.sFoxJniLib.foxact.runOnUiThread(foxJniLib.sFoxJniLib.foxact.new AnonymousClass1());
+                                }
                             }
                         }
                     }
                 }
             }
         }, "foxGame");
-        isProcessingBackKey = false;
         sFoxJniLib = new foxJniLib();
     }
 

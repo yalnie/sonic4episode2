@@ -567,7 +567,7 @@ public class FoxActivity_Core extends Android_F2F implements SensorEventListener
 
     @Override // com.sega.f2fextension.Android_F2F
     public void onBackGesture() {
-        this.isBackGesture = true;
+        foxJniLib.pendingBackKey = true;
     }
 
     @Override // androidx.appcompat.app.AppCompatActivity, android.app.Activity, android.view.KeyEvent.Callback
@@ -578,6 +578,9 @@ public class FoxActivity_Core extends Android_F2F implements SensorEventListener
                 this.m_isHandledBackkey = true;
                 return true;
             }
+            if (m_foxState == 2) {
+                return true;
+            }
         }
         if (foxJniLib.isPadCancelButton(r6) && this.current_state != SUB_MENU_STATE.NONE) {
             return true;
@@ -586,9 +589,6 @@ public class FoxActivity_Core extends Android_F2F implements SensorEventListener
             return foxJniLib.isPadCancelButton(r6) || foxJniLib.isPadConfirmButton(r6);
         }
         boolean zOnKeyEvnet = foxJniLib.onKeyEvnet(r6, keyEvent.getAction());
-        if (m_foxState == 2 && r6 == 4) {
-            zOnKeyEvnet = true;
-        }
         return !zOnKeyEvnet ? super.onKeyDown(r6, keyEvent) : zOnKeyEvnet;
     }
 
@@ -600,6 +600,12 @@ public class FoxActivity_Core extends Android_F2F implements SensorEventListener
             if (this.m_isHandledBackkey) {
                 this.m_isHandledBackkey = false;
                 return true;
+            }
+            if (m_foxState == 2) {
+                if (this.current_state == SUB_MENU_STATE.NONE && this.m_mgView == null) {
+                    foxJniLib.pendingBackKey = true;
+                    return true;
+                }
             }
         }
         if (foxJniLib.isPadCancelButton(r5) && this.current_state != SUB_MENU_STATE.NONE) {
