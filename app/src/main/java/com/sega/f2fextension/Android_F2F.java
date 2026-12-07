@@ -447,28 +447,7 @@ public class Android_F2F extends f2fBaseActivity {
 
     public Android_IAB getIABMgr() {
         if (this.mIABMgr == null) {
-            try {
-                Class<?> cls = Class.forName("com.sega.f2fextension.google.Android_IAB_Google");
-                Method method = cls != null ? cls.getMethod("create", null) : null;
-                if (method != null) {
-                    this.mIABMgr = (Android_IAB) method.invoke(null, null);
-                }
-            } catch (ClassNotFoundException e) {
-                Log.e(TAG, "ERROR : getIABMgr: ClassNotFoundException:" + e.getMessage());
-            } catch (IllegalAccessException e2) {
-                Log.e(TAG, "ERROR : getIABMgr: IllegalAccessException:" + e2.getMessage());
-            } catch (IllegalArgumentException e3) {
-                Log.e(TAG, "ERROR : getIABMgr: IllegalArgumentException:" + e3.getMessage());
-            } catch (NoSuchMethodException e4) {
-                Log.e(TAG, "ERROR : getIABMgr: NoSuchMethodException:" + e4.getMessage());
-            } catch (SecurityException e5) {
-                Log.e(TAG, "ERROR : getIABMgr: SecurityException:" + e5.getMessage());
-            } catch (InvocationTargetException e6) {
-                Log.e(TAG, "ERROR : getIABMgr: InvocationTargetException:" + e6.getMessage());
-            }
-            if (this.mIABMgr == null) {
-                this.mIABMgr = new Android_IAB();
-            }
+            this.mIABMgr = new Android_IAB();
         }
         return this.mIABMgr;
     }
@@ -761,28 +740,7 @@ public class Android_F2F extends f2fBaseActivity {
 
     public Android_Play getGGPlay() {
         if (this.mGGPlay == null) {
-            try {
-                Class<?> cls = Class.forName("com.sega.f2fextension.google.Android_Play_Google");
-                Method method = cls != null ? cls.getMethod("create", null) : null;
-                if (method != null) {
-                    this.mGGPlay = (Android_Play) method.invoke(null, null);
-                }
-            } catch (ClassNotFoundException e) {
-                Log.e(TAG, "ERROR : getGGPlay: ClassNotFoundException:" + e.getMessage());
-            } catch (IllegalAccessException e2) {
-                Log.e(TAG, "ERROR : getGGPlay: IllegalAccessException:" + e2.getMessage());
-            } catch (IllegalArgumentException e3) {
-                Log.e(TAG, "ERROR : getGGPlay: IllegalArgumentException:" + e3.getMessage());
-            } catch (NoSuchMethodException e4) {
-                Log.e(TAG, "ERROR : getGGPlay: NoSuchMethodException:" + e4.getMessage());
-            } catch (SecurityException e5) {
-                Log.e(TAG, "ERROR : getGGPlay: SecurityException:" + e5.getMessage());
-            } catch (InvocationTargetException e6) {
-                Log.e(TAG, "ERROR : getGGPlay: InvocationTargetException:" + e6.getMessage());
-            }
-            if (this.mGGPlay == null) {
-                this.mGGPlay = new Android_Play();
-            }
+            this.mGGPlay = new Android_Play();
         }
         return this.mGGPlay;
     }
@@ -836,28 +794,7 @@ public class Android_F2F extends f2fBaseActivity {
 
     public Android_CS getCSSupport() {
         if (this.mCSSupport == null) {
-            try {
-                Class<?> cls = Class.forName("com.sega.f2fextension.cs.Android_CS_Zendesk");
-                Method method = cls != null ? cls.getMethod("create", null) : null;
-                if (method != null) {
-                    this.mCSSupport = (Android_CS) method.invoke(null, null);
-                }
-            } catch (ClassNotFoundException e) {
-                Log.e(TAG, "ERROR : getCSSupport: ClassNotFoundException:" + e.getMessage());
-            } catch (IllegalAccessException e2) {
-                Log.e(TAG, "ERROR : getCSSupport: IllegalAccessException:" + e2.getMessage());
-            } catch (IllegalArgumentException e3) {
-                Log.e(TAG, "ERROR : getCSSupport: IllegalArgumentException:" + e3.getMessage());
-            } catch (NoSuchMethodException e4) {
-                Log.e(TAG, "ERROR : getCSSupport: NoSuchMethodException:" + e4.getMessage());
-            } catch (SecurityException e5) {
-                Log.e(TAG, "ERROR : getCSSupport: SecurityException:" + e5.getMessage());
-            } catch (InvocationTargetException e6) {
-                Log.e(TAG, "ERROR : getCSSupport: InvocationTargetException:" + e6.getMessage());
-            }
-            if (this.mCSSupport == null) {
-                this.mCSSupport = Android_CS.create();
-            }
+            this.mCSSupport = Android_CS.create();
         }
         return this.mCSSupport;
     }

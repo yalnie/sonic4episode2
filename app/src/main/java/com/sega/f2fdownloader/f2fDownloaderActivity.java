@@ -24,7 +24,6 @@ import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.ProgressBar;
 import android.widget.TextView;
-import android.window.OnBackInvokedCallback;
 import androidx.activity.ComponentActivity;
 import androidx.activity.result.ActivityResultCallback;
 import androidx.activity.result.ActivityResultLauncher;
@@ -567,39 +566,13 @@ public class f2fDownloaderActivity extends ComponentActivity implements IDownloa
     }
 
     private void showMessageOKCancel(String str, String str2, String str3, String str4, DialogInterface.OnClickListener onClickListener, DialogInterface.OnClickListener onClickListener2, DialogInterface.OnDismissListener onDismissListener) {
-        final AlertDialog alertDialogCreate = new AlertDialog.Builder(this).setTitle(str).setMessage(str2).setPositiveButton(str3, onClickListener).setNegativeButton(str4, onClickListener2).setOnDismissListener(onDismissListener).create();
-        if (Build.VERSION.SDK_INT >= 33) {
-            alertDialogCreate.getOnBackInvokedDispatcher().registerOnBackInvokedCallback(1000000, new OnBackInvokedCallback() { // from class: com.sega.f2fdownloader.f2fDownloaderActivity$$ExternalSyntheticLambda2
-                @Override // android.window.OnBackInvokedCallback
-                public final void onBackInvoked() {
-                    f2fDownloaderActivity.lambda$showMessageOKCancel$1(alertDialogCreate);
-                }
-            });
-        }
+        AlertDialog alertDialogCreate = new AlertDialog.Builder(this).setTitle(str).setMessage(str2).setPositiveButton(str3, onClickListener).setNegativeButton(str4, onClickListener2).setOnDismissListener(onDismissListener).create();
         alertDialogCreate.show();
-    }
-
-    static /* synthetic */ void lambda$showMessageOKCancel$1(Dialog dialog) {
-        Log.d("SSEGA", "AlerDialog Android T OnBackInvoke");
-        dialog.cancel();
     }
 
     private void showMessageOK(String str, String str2, String str3, DialogInterface.OnClickListener onClickListener) {
-        final AlertDialog alertDialogCreate = new AlertDialog.Builder(this).setTitle(str).setMessage(str2).setPositiveButton(str3, onClickListener).setCancelable(false).create();
-        if (Build.VERSION.SDK_INT >= 33) {
-            alertDialogCreate.getOnBackInvokedDispatcher().registerOnBackInvokedCallback(1000000, new OnBackInvokedCallback() { // from class: com.sega.f2fdownloader.f2fDownloaderActivity$$ExternalSyntheticLambda0
-                @Override // android.window.OnBackInvokedCallback
-                public final void onBackInvoked() {
-                    f2fDownloaderActivity.lambda$showMessageOK$2(alertDialogCreate);
-                }
-            });
-        }
+        AlertDialog alertDialogCreate = new AlertDialog.Builder(this).setTitle(str).setMessage(str2).setPositiveButton(str3, onClickListener).setCancelable(false).create();
         alertDialogCreate.show();
-    }
-
-    static /* synthetic */ void lambda$showMessageOK$2(Dialog dialog) {
-        Log.d("SSEGA", "AlerDialog Android T OnBackInvoke");
-        dialog.cancel();
     }
 
     private boolean checkPermission() {

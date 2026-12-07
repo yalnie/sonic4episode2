@@ -30,7 +30,6 @@ import android.view.ViewGroup;
 import android.view.WindowManager;
 import android.widget.FrameLayout;
 import android.widget.RelativeLayout;
-import android.window.OnBackInvokedCallback;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.core.app.ActivityCompat;
 import androidx.core.text.HtmlCompat;
@@ -166,28 +165,7 @@ public class FoxActivity_Core extends Android_F2F implements SensorEventListener
         super.onCreate(bundle);
         getWindow().setFlags(1024, 1024);
         m_Activity = this;
-        try {
-            Class<?> cls = Class.forName("com.mineloader.fox.OnlineGooglePlayGS");
-            Method method = cls != null ? cls.getMethod("create", null) : null;
-            if (method != null) {
-                this.mPlayService = (PlayService) method.invoke(null, null);
-            }
-        } catch (ClassNotFoundException e) {
-            Log.e(TAG, "ERROR : onCreate Sonic4ep2: ClassNotFoundException:" + e.getMessage());
-        } catch (IllegalAccessException e2) {
-            Log.e(TAG, "ERROR : onCreate Sonic4ep2: IllegalAccessException:" + e2.getMessage());
-        } catch (IllegalArgumentException e3) {
-            Log.e(TAG, "ERROR : onCreate Sonic4ep2: IllegalArgumentException:" + e3.getMessage());
-        } catch (NoSuchMethodException e4) {
-            Log.e(TAG, "ERROR : onCreate Sonic4ep2: NoSuchMethodException:" + e4.getMessage());
-        } catch (SecurityException e5) {
-            Log.e(TAG, "ERROR : onCreate Sonic4ep2: SecurityException:" + e5.getMessage());
-        } catch (InvocationTargetException e6) {
-            Log.e(TAG, "ERROR : onCreate Sonic4ep2: InvocationTargetException:" + e6.getMessage());
-        }
-        if (this.mPlayService == null) {
-            this.mPlayService = PlayService.create();
-        }
+        this.mPlayService = PlayService.create();
         try {
             PackageName = getPackageName();
             DEBUG_GAMEDATAMODE = getPackageManager().getPackageInfo(PackageName, 0).versionCode <= 318;
@@ -596,12 +574,6 @@ public class FoxActivity_Core extends Android_F2F implements SensorEventListener
     public boolean onKeyDown(int r6, KeyEvent keyEvent) {
         Log.d(TAG, "onKeyDown: " + r6);
         if (r6 == 4) {
-            if (Build.VERSION.SDK_INT > 34) {
-                if (!this.isBackGesture) {
-                    return false;
-                }
-                this.isBackGestureHandling = true;
-            }
             if (onHandleBackKey()) {
                 this.m_isHandledBackkey = true;
                 return true;
@@ -622,12 +594,6 @@ public class FoxActivity_Core extends Android_F2F implements SensorEventListener
         Log.d(TAG, "onKeyUp: " + r5);
         boolean z = true;
         if (r5 == 4) {
-            if (Build.VERSION.SDK_INT > 34) {
-                if (!this.isBackGesture || !this.isBackGestureHandling) {
-                    return false;
-                }
-                this.isBackGestureHandling = false;
-            }
             if (this.m_isHandledBackkey) {
                 this.m_isHandledBackkey = false;
                 return true;
@@ -703,20 +669,7 @@ public class FoxActivity_Core extends Android_F2F implements SensorEventListener
                 }
             });
             final AlertDialog alertDialogCreate = builder.create();
-            if (Build.VERSION.SDK_INT >= 33) {
-                alertDialogCreate.getOnBackInvokedDispatcher().registerOnBackInvokedCallback(1000000, new OnBackInvokedCallback() { // from class: com.mineloader.fox.FoxActivity_Core$1$$ExternalSyntheticLambda2
-                    @Override // android.window.OnBackInvokedCallback
-                    public final void onBackInvoked() {
-                        FoxActivity_Core.AnonymousClass1.this.lambda$run$0(alertDialogCreate);
-                    }
-                });
-            }
             alertDialogCreate.show();
-        }
-
-        /* synthetic */ void lambda$run$0(Dialog dialog) {
-            Log.d("SSEGA", "AlerDialog Android T OnBackInvoke");
-            dialog.cancel();
         }
     }
 
@@ -1038,24 +991,7 @@ public class FoxActivity_Core extends Android_F2F implements SensorEventListener
                 }
             });
             final AlertDialog alertDialogCreate = builder.create();
-            if (Build.VERSION.SDK_INT >= 33) {
-                alertDialogCreate.getOnBackInvokedDispatcher().registerOnBackInvokedCallback(1000000, new OnBackInvokedCallback() { // from class: com.mineloader.fox.FoxActivity_Core$3$$ExternalSyntheticLambda0
-                    @Override // android.window.OnBackInvokedCallback
-                    public final void onBackInvoked() {
-                        FoxActivity_Core.AnonymousClass3.this.lambda$run$0(alertDialogCreate);
-                    }
-                });
-            }
             alertDialogCreate.show();
-        }
-
-        /* synthetic */ void lambda$run$0(Dialog dialog) {
-            Log.d("SSEGA", "AlerDialog Android T OnBackInvoke");
-            synchronized (foxJniLib.sFoxJniLib) {
-                foxJniLib.continueFlag = 1;
-                foxJniLib.sFoxJniLib.onSyncNotifyAll();
-                dialog.cancel();
-            }
         }
     }
 

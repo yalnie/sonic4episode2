@@ -30,7 +30,6 @@ import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
 import android.widget.Toast;
-import android.window.OnBackInvokedCallback;
 import androidx.core.net.MailTo;
 import androidx.core.view.InputDeviceCompat;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
@@ -433,14 +432,6 @@ public class Android_Utils {
                             return true;
                         }
                     }).create();
-                    if (Build.VERSION.SDK_INT >= 33) {
-                        alertDialogShow.getOnBackInvokedDispatcher().registerOnBackInvokedCallback(1000000, new OnBackInvokedCallback() { // from class: com.sega.f2fextension.Android_Utils$1$$ExternalSyntheticLambda2
-                            @Override // android.window.OnBackInvokedCallback
-                            public final void onBackInvoked() {
-                                Android_Utils.AnonymousClass1.lambda$run$0(alertDialogShow);
-                            }
-                        });
-                    }
                     alertDialogShow.show();
                 } else if (!this.val$btnOk.isEmpty()) {
                     alertDialogShow = new MaterialAlertDialogBuilder(topActivity).setTitle((CharSequence) this.val$title).setMessage((CharSequence) this.val$message).setCancelable(false).setPositiveButton((CharSequence) this.val$btnOk, new DialogInterface.OnClickListener() { // from class: com.sega.f2fextension.Android_Utils.1.5
@@ -462,14 +453,6 @@ public class Android_Utils {
                             return true;
                         }
                     }).create();
-                    if (Build.VERSION.SDK_INT >= 33) {
-                        alertDialogShow.getOnBackInvokedDispatcher().registerOnBackInvokedCallback(1000000, new OnBackInvokedCallback() { // from class: com.sega.f2fextension.Android_Utils$1$$ExternalSyntheticLambda3
-                            @Override // android.window.OnBackInvokedCallback
-                            public final void onBackInvoked() {
-                                Android_Utils.AnonymousClass1.lambda$run$1(alertDialogShow);
-                            }
-                        });
-                    }
                     alertDialogShow.show();
                 } else {
                     alertDialogShow = new MaterialAlertDialogBuilder(topActivity).setTitle((CharSequence) this.val$title).setMessage((CharSequence) this.val$message).setCancelable(false).show();
@@ -537,14 +520,6 @@ public class Android_Utils {
                         return true;
                     }
                 }).create();
-                if (Build.VERSION.SDK_INT >= 33) {
-                    alertDialogCreate.getOnBackInvokedDispatcher().registerOnBackInvokedCallback(1000000, new OnBackInvokedCallback() { // from class: com.sega.f2fextension.Android_Utils$1$$ExternalSyntheticLambda4
-                        @Override // android.window.OnBackInvokedCallback
-                        public final void onBackInvoked() {
-                            Android_Utils.AnonymousClass1.lambda$run$2(alertDialogCreate);
-                        }
-                    });
-                }
                 alertDialogCreate.show();
             } else if (!this.val$btnOk.isEmpty()) {
                 alertDialogCreate = new AlertDialog.Builder(topActivity).setTitle(this.val$title).setMessage(this.val$message).setCancelable(false).setPositiveButton(this.val$btnOk, new DialogInterface.OnClickListener() { // from class: com.sega.f2fextension.Android_Utils.1.10
@@ -580,25 +555,6 @@ public class Android_Utils {
                 }
                 Android_Utils.mListSystemDialogs.add(alertDialogCreate);
             }
-        }
-
-        static /* synthetic */ void lambda$run$0(androidx.appcompat.app.AlertDialog alertDialog) {
-            Log.d("SSEGA", "AlerDialog Android T OnBackInvoke");
-            alertDialog.cancel();
-        }
-
-        static /* synthetic */ void lambda$run$1(androidx.appcompat.app.AlertDialog alertDialog) {
-            Log.d("SSEGA", "AlerDialog Android T OnBackInvoke");
-            boolean unused = Android_Utils.m_dialog_back_pressed = true;
-            F2FAndroidJNI.dialogCallFuncBtn(alertDialog.hashCode(), 0);
-            alertDialog.dismiss();
-        }
-
-        static /* synthetic */ void lambda$run$2(AlertDialog alertDialog) {
-            Log.d("SSEGA", "AlerDialog Android T OnBackInvoke");
-            boolean unused = Android_Utils.m_dialog_back_pressed = true;
-            F2FAndroidJNI.dialogCallFuncBtn(alertDialog.hashCode(), 1);
-            alertDialog.dismiss();
         }
     }
 
