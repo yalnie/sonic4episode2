@@ -413,7 +413,7 @@ public class bluetoothservice {
             setName("AcceptThread");
             Timer timer = new Timer();
             boolean z = false;
-            while (bluetoothservice.this.mState != 4 && bluetoothservice.this.mState != 6) {
+            while (bluetoothservice.this.mState != 4 && bluetoothservice.this.mState != 6 && this.mmServerSocket != null) {
                 try {
                     if (Build.VERSION.SDK_INT < 26) {
                         timer.schedule(new TimerTask() { // from class: com.mineloader.fox.bluetoothservice.AcceptThread.1
@@ -495,8 +495,15 @@ public class bluetoothservice {
                     }
                 } catch (IOException e2) {
                     Log.e(bluetoothservice.TAG, "accept() failed", e2);
-                    bluetoothservice.this.setState(5);
+                    if (bluetoothservice.this.mState != 5 && bluetoothservice.this.mState != 6) {
+                        bluetoothservice.this.setState(5);
+                    }
                     break;
+                }
+            }
+            synchronized (bluetoothservice.this) {
+                if (bluetoothservice.this.mAcceptThread == this) {
+                    bluetoothservice.this.mAcceptThread = null;
                 }
             }
             Log.i(bluetoothservice.TAG, "END mAcceptThread");
